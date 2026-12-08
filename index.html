@@ -1,0 +1,855 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RedMedjay — Coming Soon</title>
+  <style data-stitch-css-vh="0f2ab5b0a85878fe===
+    :root {
+      --bg-surface: #111319;
+      --bg-input: #272A30;
+      --text-primary: #F4F1EB;
+      --text-muted: #D3C4B2;
+      --accent-primary: #E5484D;
+      --accent-btn: #D63B3F;
+      --accent-hover: #B82D31;
+      --accent-on-primary: #FFFFFF;
+      --secondary-taupe: #CDC6B9;
+      --outline: #9B8F7E;
+      --border-subtle: #2A2F3A;
+      --font-display: system-ui, -apple-system, &#34;Segoe UI&#34;, Roboto, sans-serif;
+      --font-body: system-ui, -apple-system, &#34;Segoe UI&#34;, Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1152px;
+      margin: 0 auto;
+    }
+
+    /* Sentinel Radar Background Motif */
+    .radar-motif {
+      display: none;
+      pointer-events: none;
+      user-select: none;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 50%;
+      overflow: hidden;
+    }
+
+    .radar-motif svg {
+      width: 100%;
+      height: 100%;
+      opacity: 0.55;
+    }
+
+    /* Brand Header */
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-link:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .brand-accent {
+      color: var(--accent-primary);
+    }
+
+    /* Hero Content */
+    .hero-main {
+      padding: 56px 0;
+    }
+
+    .hero-stack {
+      max-width: 576px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .eyebrow-group {
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+    }
+
+    .accent-bar {
+      width: 4px;
+      background-color: var(--accent-primary);
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 4px 0;
+    }
+
+    .eyebrow-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+    }
+
+    .intro-text {
+      margin: 0;
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--text-muted);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 40px;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    /* Notify Form */
+    .notify-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .email-input {
+      width: 100%;
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px;
+      padding: 14px 24px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 24px;
+      transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+    }
+
+    .email-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .email-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px var(--accent-primary);
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--accent-btn);
+      color: var(--accent-on-primary);
+      border: none;
+      border-radius: 9999px;
+      padding: 14px 32px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 120ms ease-out;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .submit-btn:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .feedback-msg {
+      margin: 0;
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--accent-primary);
+    }
+
+    .is-hidden {
+      display: none;
+    }
+
+    /* Discipline Strip */
+    .discipline-strip {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .discipline-item {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .discipline-sep {
+      color: var(--accent-primary);
+    }
+
+    /* Footer */
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      transition: color 120ms ease-out;
+    }
+
+    .contact-link:hover {
+      color: var(--accent-primary);
+    }
+
+    .footer-note {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 640px) {
+      .notify-form {
+        flex-direction: row;
+        align-items: stretch;
+      }
+
+      .notify-label {
+        flex: 1;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .radar-motif {
+        display: block;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      html, body {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .page-shell {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        max-height: 100dvh;
+        overflow: hidden;
+        padding: clamp(20px, 3.5vh, 40px) 56px;
+      }
+
+      .hero-main {
+        padding: clamp(12px, 2vh, 24px) 0;
+      }
+
+      .hero-stack {
+        gap: clamp(16px, 2.6vh, 28px);
+      }
+
+      .hero-title {
+        font-size: clamp(40px, 4.5vw, 56px);
+        line-height: 1.08;
+      }
+    }
+
+    /* Animated Radar Circles &amp; Hexagon */
+    @keyframes spin-cw {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spin-ccw {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes hex-breathe {
+      0% { transform: rotate(0deg) scale(1); opacity: 0.75; }
+      50% { transform: rotate(60deg) scale(1.14); opacity: 1; }
+      100% { transform: rotate(120deg) scale(1); opacity: 0.75; }
+    }
+
+    @keyframes node-float {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate(-14px, -18px) scale(1.35); opacity: 1; }
+    }
+
+    .radar-ring-cw {
+      transform-origin: 520px 450px;
+      animation: spin-cw 14s linear infinite;
+    }
+
+    .radar-ring-ccw {
+      transform-origin: 520px 450px;
+      animation: spin-ccw 20s linear infinite;
+    }
+
+    .radar-hex {
+      transform-origin: 520px 450px;
+      animation: hex-breathe 6s ease-in-out infinite;
+    }
+
+    .radar-node-a {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: node-float 4s ease-in-out infinite;
+    }
+
+    .radar-node-b {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: node-float 5.5s ease-in-out infinite reverse;
+    }
+  ">
+    :root {
+      --bg-surface: #111319;
+      --bg-input: #272A30;
+      --text-primary: #F4F1EB;
+      --text-muted: #D3C4B2;
+      --accent-primary: #E5484D;
+      --accent-btn: #D63B3F;
+      --accent-hover: #B82D31;
+      --accent-on-primary: #FFFFFF;
+      --secondary-taupe: #CDC6B9;
+      --outline: #9B8F7E;
+      --border-subtle: #2A2F3A;
+      --font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      position: relative;
+      min-height: 1024px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1152px;
+      margin: 0 auto;
+    }
+
+    /* Sentinel Radar Background Motif */
+    .radar-motif {
+      display: none;
+      pointer-events: none;
+      user-select: none;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 50%;
+      overflow: hidden;
+    }
+
+    .radar-motif svg {
+      width: 100%;
+      height: 100%;
+      opacity: 0.55;
+    }
+
+    /* Brand Header */
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-link:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .brand-accent {
+      color: var(--accent-primary);
+    }
+
+    /* Hero Content */
+    .hero-main {
+      padding: 56px 0;
+    }
+
+    .hero-stack {
+      max-width: 576px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .eyebrow-group {
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+    }
+
+    .accent-bar {
+      width: 4px;
+      background-color: var(--accent-primary);
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 4px 0;
+    }
+
+    .eyebrow-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+    }
+
+    .intro-text {
+      margin: 0;
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--text-muted);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 40px;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    /* Notify Form */
+    .notify-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .email-input {
+      width: 100%;
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px;
+      padding: 14px 24px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 24px;
+      transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+    }
+
+    .email-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .email-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px var(--accent-primary);
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--accent-btn);
+      color: var(--accent-on-primary);
+      border: none;
+      border-radius: 9999px;
+      padding: 14px 32px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 120ms ease-out;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .submit-btn:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .feedback-msg {
+      margin: 0;
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--accent-primary);
+    }
+
+    .is-hidden {
+      display: none;
+    }
+
+    /* Discipline Strip */
+    .discipline-strip {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .discipline-item {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .discipline-sep {
+      color: var(--accent-primary);
+    }
+
+    /* Footer */
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      transition: color 120ms ease-out;
+    }
+
+    .contact-link:hover {
+      color: var(--accent-primary);
+    }
+
+    .footer-note {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 640px) {
+      .notify-form {
+        flex-direction: row;
+        align-items: stretch;
+      }
+
+      .notify-label {
+        flex: 1;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .radar-motif {
+        display: block;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      html, body {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .page-shell {
+        height: 1024px;
+        height: 1024px;
+        min-height: 0;
+        max-height: 1024px;
+        overflow: hidden;
+        padding: clamp(20px, 35px, 40px) 56px;
+      }
+
+      .hero-main {
+        padding: clamp(12px, 20px, 24px) 0;
+      }
+
+      .hero-stack {
+        gap: clamp(16px, 26px, 28px);
+      }
+
+      .hero-title {
+        font-size: clamp(40px, 4.5vw, 56px);
+        line-height: 1.08;
+      }
+    }
+
+    /* Animated Radar Circles & Hexagon */
+    @keyframes spin-cw {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spin-ccw {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes hex-breathe {
+      0% { transform: rotate(0deg) scale(1); opacity: 0.75; }
+      50% { transform: rotate(60deg) scale(1.14); opacity: 1; }
+      100% { transform: rotate(120deg) scale(1); opacity: 0.75; }
+    }
+
+    @keyframes node-float {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate(-14px, -18px) scale(1.35); opacity: 1; }
+    }
+
+    .radar-ring-cw {
+      transform-origin: 520px 450px;
+      animation: spin-cw 14s linear infinite;
+    }
+
+    .radar-ring-ccw {
+      transform-origin: 520px 450px;
+      animation: spin-ccw 20s linear infinite;
+    }
+
+    .radar-hex {
+      transform-origin: 520px 450px;
+      animation: hex-breathe 6s ease-in-out infinite;
+    }
+
+    .radar-node-a {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: node-float 4s ease-in-out infinite;
+    }
+
+    .radar-node-b {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: node-float 5.5s ease-in-out infinite reverse;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <div class="radar-motif" aria-hidden="true">
+      <svg viewBox="60 0 920 900" fill="none" preserveAspectRatio="xMidYMid meet">
+        <circle cx="520" cy="450" r="140" stroke="#9B8F7E" stroke-width="1"></circle>
+        <circle class="radar-ring-cw" cx="520" cy="450" r="240" stroke="#9B8F7E" stroke-width="1" stroke-dasharray="4 6"></circle>
+        <circle cx="520" cy="450" r="340" stroke="#2A2F3A" stroke-width="1"></circle>
+        <circle class="radar-ring-ccw" cx="520" cy="450" r="440" stroke="#2A2F3A" stroke-width="1" stroke-dasharray="2 8"></circle>
+        <line x1="520" y1="0" x2="520" y2="900" stroke="#2A2F3A" stroke-width="1"></line>
+        <line x1="80" y1="450" x2="960" y2="450" stroke="#2A2F3A" stroke-width="1"></line>
+        <polygon class="radar-hex" points="520,380 580,415 580,485 520,520 460,485 460,415" stroke="#E5484D" stroke-width="1.5"></polygon>
+        <circle cx="520" cy="450" r="6" fill="#E5484D"></circle>
+        <circle class="radar-node-a" cx="350" cy="280" r="4" fill="#E5484D"></circle>
+        <circle class="radar-node-b" cx="280" cy="590" r="4" fill="#CDC6B9"></circle>
+      </svg>
+    </div>
+
+    <header class="container">
+      <a href="#" class="brand-link">
+        <svg width="32" height="32" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="4" stroke="#E5484D" stroke-width="2"></rect>
+          <path d="M8 20V8L14 14L20 8V20" stroke="#F4F1EB" stroke-width="2.25" stroke-linecap="square"></path>
+        </svg>
+        <span class="brand-name"><span class="brand-accent">Red</span>Medjay</span>
+      </a>
+    </header>
+
+    <main class="container hero-main">
+      <div class="hero-stack">
+        <div class="eyebrow-group">
+          <div class="accent-bar" aria-hidden="true"></div>
+          <div class="eyebrow-copy">
+            <span class="eyebrow-label">Offensive Security // Coming Soon</span>
+            <p class="intro-text">
+              We are preparing RedMedjay&#39;s client platform. Leave your work email to receive priority access when onboarding opens.
+            </p>
+          </div>
+        </div>
+
+        <h1 class="hero-title">Vigilance before the breach.</h1>
+
+        <form id="notify-form" class="notify-form" novalidate>
+          <label class="notify-label">
+            <input id="notify-email" class="email-input" type="email" required aria-label="Work email address" placeholder="security@company.com" inputmode="email">
+          </label>
+
+          <button type="submit" class="submit-btn">
+            <span>Request Early Access</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+        </form>
+
+        <p id="notify-feedback" class="feedback-msg is-hidden" role="status" aria-live="polite"></p>
+
+          <div class="eyebrow-group">
+            <div class="accent-bar" aria-hidden="true"></div>
+            <div class="eyebrow-copy">
+            <span class="eyebrow-label">-----------------------</span>
+          </div>
+      </div>
+    </main>
+
+    <footer class="container site-footer">
+      <a href="mailto:security@redmedjay.io" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.75"></rect>
+          <path d="M3 7L12 13L21 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>support@redmedjay.com</span>
+      </a>
+      <span class="footer-note">PGP &amp; NDA Available</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('notify-form');
+      var emailInput = document.getElementById('notify-email');
+      var feedback = document.getElementById('notify-feedback');
+      if (!form || !emailInput || !feedback) return;
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var value = emailInput.value.trim();
+
+        if (!value || value.indexOf('@') === -1) {
+          feedback.textContent = 'Please enter a valid work email address.';
+          feedback.classList.remove('is-hidden');
+          emailInput.setAttribute('aria-invalid', 'true');
+          emailInput.focus();
+          return;
+        }
+
+        emailInput.removeAttribute('aria-invalid');
+        feedback.textContent = 'Confirmed. We will notify ' + value + ' at launch.';
+        feedback.classList.remove('is-hidden');
+        emailInput.value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>
